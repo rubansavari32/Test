@@ -30,3 +30,39 @@ Android only lets the user switch the system spatializer on or off (in Settings)
 ```
 
 Every push runs the **Build APK** GitHub Actions workflow. You can download the APK from that run's artifacts and install it on your phone.
+
+---
+
+# GW7 Health Sync
+
+A second app in this repo (`healthsync/`). It syncs Galaxy Watch 7 data automatically through **Health Connect**: Samsung Health writes your watch data there, and this app reads it.
+
+## What it does
+
+- **Auto-sync.** While the app is open it checks Health Connect for new data every 30 seconds (using the changes API) and refreshes when something arrives. In the background, a WorkManager job re-syncs every 15 minutes.
+- **Body status dashboard.**
+  - Latest heart rate, with a heart that beats at that rate and the heart-rate zone
+  - Today's heart-rate chart with the zone 2 band
+  - Resting heart rate, HRV, blood oxygen, calories, weight, BMI and body fat
+  - Steps vs. your goal, with the last 7 days
+  - Last night's sleep stages and 30-day sleep stats
+  - Recent workouts
+- **Readiness score.** Compares overnight HRV and resting heart rate with your own 14-day baseline and adds last night's sleep. It isn't a medical measure.
+- **Today's workout plan.** Picks a full session, a moderate one or a recovery day from your readiness score, and uses heart-rate zones based on your age.
+- **Alerts** (optional, at most once a day each): low recovery, resting heart rate above your usual, a short night's sleep.
+- **Export for the workout web page.** Saves `gw7-sync.json`, which the workout page's Import button reads.
+
+## Privacy
+
+Read-only access to Health Connect. The app has no internet permission and keeps everything on the phone.
+
+## Setup on the phone
+
+1. Install the APK from the **GW7HealthSync-debug** artifact of the latest *Build APK* run.
+2. In **Samsung Health → ⋮ → Settings → Health Connect**, let Samsung Health share all data types.
+3. Open GW7 Health Sync, tap **Connect** and allow every data type. Also allow **"Access data in the background"** for auto-sync and alerts.
+4. Set your age and step goal under ⚙️.
+
+Data only appears as fast as Samsung Health writes it to Health Connect. Samsung Health syncs in batches, so the newest heart rate can be a few minutes to an hour old. This isn't a second-by-second live feed.
+
+Requires Android 8.0+ (on Android 13 and older, the Health Connect app from the Play Store).

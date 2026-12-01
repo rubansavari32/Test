@@ -15,3 +15,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "BudsSpatial"
 include(":app")
+include(":healthsync")

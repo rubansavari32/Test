@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.rubansavari.healthsync"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.rubansavari.healthsync"
